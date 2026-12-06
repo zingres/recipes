@@ -31,7 +31,7 @@
         "id": "salt",
         "name": "fine salt",
         "short": "salt",
-        "qty": 9,
+        "qty": 10,
         "unit": "g",
         "density": 1.2
       },
