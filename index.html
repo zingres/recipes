@@ -246,6 +246,7 @@
   // ---------- list ----------
   function renderList() {
     document.title = 'Recipes';
+    document.getElementById('homeLink').textContent = 'All Recipes';
     hero.innerHTML = '<p class="eyebrow">Kitchen notebook</p><h1>Recipes</h1><p class="sub">Tap a recipe, set the quantity and units, and tick things off as you cook.</p>';
     app.innerHTML = (RECIPES.length > 5 ? '<input class="search" id="q" placeholder="Search recipes" type="search">' : '') + '<div id="list"></div>';
     const draw = (term) => {
@@ -264,6 +265,7 @@
   // ---------- recipe ----------
   function renderRecipe(r) {
     document.title = r.title;
+    document.getElementById('homeLink').textContent = '← All Recipes';
     const key = 'rx-' + r.slug;
     const st = Object.assign({ servings: r.servings, sys: 'metric', ing: {}, step: {} }, store.get(key, {}));
     const save = () => store.set(key, st);
