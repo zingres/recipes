@@ -1482,7 +1482,7 @@
       {
         "title": "Make the sauce (during the rise)",
         "text": [
-          "Blend or pulse {i:sdt}, {i:tom}, {i:jal}, {i:basil}, {i:soil} and {i:ssalt} to a chunky sauce.",
+          "Grind {i:sdt}, {i:tom}, {i:jal}, {i:basil}, {i:soil} and {i:ssalt} together in a blender or grinder until smooth.",
           "Taste and adjust salt and heat.",
           "If watery, drain in a strainer for a few minutes so the crust stays crisp."
         ]
@@ -1612,13 +1612,13 @@
             "id": "sauce",
             "kind": "wet",
             "title": "Make sauce",
-            "text": "Pulse to a chunky, no-cook sauce",
+            "text": "Grind everything together until smooth",
             "rows": [
               6,
               11
             ],
             "w": 158,
-            "tip": "Pulse, don't purée. Drain if watery so the crust stays crisp. Seed the jalapeño for less heat."
+            "tip": "Grind it all together in one go. Drain if watery so the crust stays crisp. Seed the jalapeño for less heat."
           }
         ],
         [
