@@ -1340,5 +1340,245 @@
         ]
       ]
     }
+  },
+  {
+    "slug": "pizza-dough",
+    "title": "Homemade Pizza",
+    "tagline": "Your pizza dough recipe, half batch: one medium (10 to 12 inch) pizza for 1 to 2 people.",
+    "servings": 1,
+    "servingLabel": "medium pizza",
+    "time": "About 2 hours (mostly rising), 15 minutes baking",
+    "tags": [
+      "pizza",
+      "bread",
+      "baking"
+    ],
+    "ingredients": [
+      {
+        "id": "yeast",
+        "name": "dry yeast (half a packet)",
+        "short": "dry yeast",
+        "qty": 3.5,
+        "unit": "g",
+        "density": 0.62
+      },
+      {
+        "id": "water",
+        "name": "warm water, about 105°F (40 °C)",
+        "short": "warm water",
+        "qty": 88.7,
+        "unit": "ml"
+      },
+      {
+        "id": "sugar",
+        "name": "sugar",
+        "short": "sugar",
+        "qty": 3.2,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "flour",
+        "name": "all purpose flour (or bread flour for a chewier crust)",
+        "short": "flour",
+        "qty": 125,
+        "unit": "g",
+        "density": 0.53
+      },
+      {
+        "id": "salt",
+        "name": "salt",
+        "short": "salt",
+        "qty": 3,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "oil",
+        "name": "olive oil",
+        "short": "olive oil",
+        "qty": 7.4,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Activate the yeast",
+        "text": [
+          "In a small bowl, mix {i:water}, {i:sugar} and {i:yeast}.",
+          "Let it sit until frothy."
+        ],
+        "timer": 600
+      },
+      {
+        "title": "Mix the dough",
+        "text": [
+          "In a large bowl, combine {i:flour} and {i:salt}.",
+          "Add the yeast mixture and {i:oil}.",
+          "Mix until a rough dough forms."
+        ]
+      },
+      {
+        "title": "Knead",
+        "text": [
+          "Turn out onto a floured surface.",
+          "Knead 8 to 10 minutes until smooth and elastic."
+        ],
+        "timer": 540
+      },
+      {
+        "title": "First rise",
+        "text": [
+          "Place in a greased bowl and cover with a damp cloth.",
+          "Let it rise in a warm place 1 to 1.5 hours, until doubled."
+        ],
+        "timer": 4500
+      },
+      {
+        "title": "Shape",
+        "text": [
+          "Punch down the dough.",
+          "Roll into a circle about 10 to 12 inches across."
+        ]
+      },
+      {
+        "title": "Second rise (optional)",
+        "text": [
+          "Let the shaped dough rest 15 to 20 minutes for better texture.",
+          "Preheat the oven to 220 °C (430°F) now."
+        ],
+        "timer": 1080
+      },
+      {
+        "title": "Top and bake",
+        "text": [
+          "Add sauce, cheese and toppings of your choice.",
+          "Bake 12 to 15 minutes, until the crust is golden brown."
+        ],
+        "timer": 810
+      }
+    ],
+    "notes": [
+      "Half batch; tap 2× for the full recipe (2 medium pizzas).",
+      "Bread flour gives a chewier crust."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Before you start",
+        "text": "Warm the water to about 105°F (40 °C); grease a bowl",
+        "tip": "Warm to the touch, not hot. Water above about 120°F kills the yeast."
+      },
+      "rows": [
+        "yeast",
+        "water",
+        "sugar",
+        "flour",
+        "salt",
+        "oil"
+      ],
+      "cols": [
+        [
+          {
+            "id": "bloom",
+            "kind": "wet",
+            "title": "Activate yeast",
+            "text": "Mix; wait until frothy",
+            "rows": [
+              0,
+              2
+            ],
+            "timer": 600,
+            "n": 0,
+            "tip": "If it is not foamy after 10 minutes, the yeast is dead or the water was too hot; start again."
+          },
+          {
+            "id": "dry",
+            "kind": "dry",
+            "title": "Mix dry",
+            "text": "Stir together",
+            "rows": [
+              3,
+              4
+            ],
+            "tip": "Mixing salt into the flour first keeps it from touching the yeast directly."
+          }
+        ],
+        [
+          {
+            "id": "mix",
+            "kind": "combine",
+            "title": "Mix dough",
+            "text": "Yeast mix and oil into flour; rough dough",
+            "rows": [
+              0,
+              5
+            ],
+            "tip": "Stir with a spoon until no dry flour is left, then switch to your hands."
+          }
+        ],
+        [
+          {
+            "id": "knead",
+            "kind": "combine",
+            "title": "Knead",
+            "text": "Floured surface, 8 to 10 min",
+            "rows": [
+              0,
+              5
+            ],
+            "timer": 540,
+            "n": 2,
+            "tip": "It is ready when smooth and it springs back when poked."
+          }
+        ],
+        [
+          {
+            "id": "rise",
+            "kind": "cool",
+            "title": "First rise",
+            "text": "Greased bowl, damp cloth, 1 to 1.5 h",
+            "rows": [
+              0,
+              5
+            ],
+            "w": 158,
+            "timer": 4500,
+            "n": 3,
+            "tip": "A warm spot works well: an oven with only the light on."
+          }
+        ],
+        [
+          {
+            "id": "shape",
+            "kind": "combine",
+            "title": "Shape",
+            "text": "Punch down; roll 10 to 12 in; rest 15 to 20 min",
+            "rows": [
+              0,
+              5
+            ],
+            "tip": "If the dough springs back while rolling, let it rest 5 minutes and try again. Preheat the oven during the rest."
+          }
+        ],
+        [
+          {
+            "id": "bake",
+            "kind": "oven",
+            "title": "Top and bake",
+            "text": "430°F, 12 to 15 min, golden",
+            "rows": [
+              0,
+              5
+            ],
+            "w": 158,
+            "timer": 810,
+            "n": 6,
+            "tip": "Bake on the lowest rack, or on a preheated tray or stone, for a crisper base."
+          }
+        ]
+      ]
+    }
   }
 ]
