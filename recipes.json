@@ -1,0 +1,1344 @@
+[
+  {
+    "slug": "mumbai-pav",
+    "title": "Mumbai Pav",
+    "tagline": "Soft, fluffy, buttery ladi pav.",
+    "servings": 12,
+    "servingLabel": "pav",
+    "time": "About 3 hours (mostly rising)",
+    "tags": [
+      "bread",
+      "baking"
+    ],
+    "ingredients": [
+      {
+        "id": "flour",
+        "name": "maida (all-purpose flour)",
+        "short": "maida",
+        "qty": 450,
+        "unit": "g",
+        "density": 0.53
+      },
+      {
+        "id": "sugar",
+        "name": "sugar",
+        "short": "sugar",
+        "qty": 35,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "salt",
+        "name": "fine salt",
+        "short": "salt",
+        "qty": 9,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "yeast",
+        "name": "instant yeast",
+        "short": "instant yeast",
+        "qty": 5,
+        "unit": "g",
+        "density": 0.65
+      },
+      {
+        "id": "milk",
+        "name": "whole milk, lukewarm",
+        "short": "milk",
+        "qty": 275,
+        "unit": "ml"
+      },
+      {
+        "id": "butter",
+        "name": "unsalted butter, softened (for dough)",
+        "short": "softened butter",
+        "qty": 55,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "wash",
+        "name": "milk (for wash)",
+        "short": "milk",
+        "qty": 15,
+        "unit": "ml"
+      },
+      {
+        "id": "brush",
+        "name": "butter, melted (for brushing)",
+        "short": "melted butter",
+        "qty": 20,
+        "unit": "g",
+        "density": 0.959
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix dough",
+        "text": [
+          "Warm {i:milk} until it feels just warm on your wrist, not hot.",
+          "Combine {i:flour}, {i:sugar} and {i:yeast}, then add the milk.",
+          "Mix 3 minutes, rest 5 minutes, then add {i:salt}."
+        ]
+      },
+      {
+        "title": "Knead",
+        "text": [
+          "Add {i:butter} a little at a time.",
+          "Knead 10 to 12 minutes in a mixer (15 to 18 by hand) until smooth and stretchy and it passes the windowpane test.",
+          "The dough should be soft and slightly tacky; don't add extra flour."
+        ],
+        "timer": 720
+      },
+      {
+        "title": "First rise",
+        "text": [
+          "Place in a lightly oiled bowl and turn once to coat.",
+          "Cover with greased cling wrap.",
+          "Rise in a warm spot until doubled, about 1 hour."
+        ],
+        "timer": 3600
+      },
+      {
+        "title": "Divide and shape",
+        "text": [
+          "Punch down gently.",
+          "Divide into {n:12} pieces of about {w:65} each.",
+          "Roll each into a tight smooth ball and place in a greased tray, almost touching."
+        ]
+      },
+      {
+        "title": "Second proof",
+        "text": [
+          "Cover loosely with greased cling wrap.",
+          "Proof until puffed and the balls touch each other, about 45 minutes."
+        ],
+        "timer": 2700
+      },
+      {
+        "title": "Preheat with water tray",
+        "text": [
+          "Put an empty metal tray (not glass) on the bottom rack.",
+          "Preheat the oven to {t:180} with the tray inside."
+        ]
+      },
+      {
+        "title": "Wash and bake with steam",
+        "text": [
+          "Remove the wrap and brush the tops with {i:wash}.",
+          "Put the pav on the middle rack.",
+          "Pour {v:240} boiling water into the bottom tray and close the door fast.",
+          "Use oven mitts and keep your face away from the steam.",
+          "Bake 13 minutes."
+        ],
+        "timer": 780
+      },
+      {
+        "title": "Remove water tray",
+        "text": [
+          "Carefully take out the water tray.",
+          "Bake 5 more minutes, until the tops are light golden."
+        ],
+        "timer": 300
+      },
+      {
+        "title": "Butter and rest",
+        "text": [
+          "Brush the hot pav generously with {i:brush}.",
+          "Cover with a clean towel for 15 minutes so the crust stays soft.",
+          "Cool fully, then store in a sealed bag."
+        ],
+        "timer": 900
+      }
+    ],
+    "notes": [
+      "Windowpane test: stretch a walnut-sized piece of dough thin. If light shows through without tearing, it's ready; if it tears, knead 2 to 3 minutes more.",
+      "Too dense: proof longer. Too pale: bake 2 to 3 minutes more.",
+      "Crust too firm: brush with melted butter, wrap in a towel for 20 to 30 minutes, then seal in a bag."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Get ready",
+        "text": "Grease a baking tray and a bowl; find a warm spot for rising",
+        "tip": "Inside the oven with just the light on makes a good warm spot. Take the dough out before preheating."
+      },
+      "rows": [
+        "milk",
+        "flour",
+        "sugar",
+        "yeast",
+        "salt",
+        "butter",
+        "wash",
+        "brush"
+      ],
+      "cols": [
+        [
+          {
+            "id": "warm",
+            "kind": "wet",
+            "title": "Warm milk",
+            "text": "Just warm on your wrist, not hot",
+            "rows": [
+              0,
+              0
+            ],
+            "tip": "It should feel barely warm, about body temperature. Hot milk kills the yeast."
+          },
+          {
+            "id": "dry",
+            "kind": "dry",
+            "title": "Combine dry",
+            "text": "Flour, sugar and yeast in the mixer bowl",
+            "rows": [
+              1,
+              3
+            ],
+            "tip": "Salt goes in later so it does not touch the yeast directly."
+          }
+        ],
+        [
+          {
+            "id": "mix",
+            "kind": "combine",
+            "title": "Mix and rest",
+            "text": "Add the milk; mix 3 min, rest 5 min",
+            "rows": [
+              0,
+              3
+            ],
+            "tip": "The short rest lets the flour soak up the milk, so kneading goes faster."
+          }
+        ],
+        [
+          {
+            "id": "knead",
+            "kind": "combine",
+            "title": "Knead",
+            "text": "Add salt, then butter bit by bit; 10 to 12 min in a mixer",
+            "rows": [
+              0,
+              5
+            ],
+            "w": 158,
+            "timer": 720,
+            "n": 1,
+            "tip": "Windowpane test: stretch a small piece thin. If light shows through without tearing, it is ready. Keep it soft and slightly tacky; no extra flour."
+          }
+        ],
+        [
+          {
+            "id": "rise",
+            "kind": "cool",
+            "title": "First rise",
+            "text": "Oiled bowl, covered, warm spot, until doubled",
+            "rows": [
+              0,
+              5
+            ],
+            "w": 158,
+            "timer": 3600,
+            "n": 2,
+            "tip": "Poke it with a floured finger: if the dent fills back slowly, it has risen enough."
+          }
+        ],
+        [
+          {
+            "id": "shape",
+            "kind": "combine",
+            "title": "Divide and shape",
+            "text": "{n:12} balls of about {w:65}; tray, almost touching",
+            "rows": [
+              0,
+              5
+            ],
+            "tip": "Tuck the edges underneath, then roll under a cupped palm on an unfloured counter for a tight, smooth ball."
+          }
+        ],
+        [
+          {
+            "id": "proof",
+            "kind": "cool",
+            "title": "Second proof",
+            "text": "Loosely covered until puffed and touching. Meanwhile preheat to {t:180} with an empty metal tray on the bottom rack",
+            "rows": [
+              0,
+              5
+            ],
+            "w": 158,
+            "timer": 2700,
+            "n": 4,
+            "tip": "Use a metal tray, not glass: boiling water can crack glass."
+          }
+        ],
+        [
+          {
+            "id": "bake",
+            "kind": "oven",
+            "title": "Wash and steam bake",
+            "text": "Brush with milk; pour {v:240} boiling water into the tray, shut fast; 13 min",
+            "rows": [
+              0,
+              6
+            ],
+            "w": 158,
+            "timer": 780,
+            "n": 6,
+            "tip": "Use oven mitts and keep your face away from the steam when you pour."
+          }
+        ],
+        [
+          {
+            "id": "finish",
+            "kind": "oven",
+            "title": "Remove tray",
+            "text": "Take out the water; bake 5 more min until light golden",
+            "rows": [
+              0,
+              6
+            ],
+            "w": 158,
+            "timer": 300,
+            "n": 7,
+            "tip": "The tray and steam are very hot; open the door slowly."
+          }
+        ],
+        [
+          {
+            "id": "rest",
+            "kind": "cool",
+            "title": "Butter and rest",
+            "text": "Brush hot pav with butter; cover with a towel 15 min",
+            "rows": [
+              0,
+              7
+            ],
+            "w": 158,
+            "timer": 900,
+            "n": 8,
+            "tip": "The towel traps steam so the crust stays soft. Cool fully before bagging."
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "brown-butter-chocolate-chip-cookies",
+    "title": "Brown Butter Chocolate Chip Cookies",
+    "tagline": "Crisp edges, chewy centers, deep brown-butter flavor.",
+    "servings": 16,
+    "servingLabel": "cookies",
+    "time": "About 35 minutes",
+    "tags": [
+      "cookies",
+      "baking"
+    ],
+    "ingredients": [
+      {
+        "id": "flour",
+        "name": "all-purpose flour",
+        "short": "flour",
+        "qty": 200,
+        "unit": "g",
+        "density": 0.565
+      },
+      {
+        "id": "salt",
+        "name": "Himalayan pink salt, fine",
+        "short": "salt",
+        "qty": 2,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "soda",
+        "name": "baking soda",
+        "short": "baking soda",
+        "qty": 3,
+        "unit": "g",
+        "density": 0.93
+      },
+      {
+        "id": "butter1",
+        "name": "unsalted butter, for browning",
+        "short": "butter",
+        "qty": 113,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "butter2",
+        "name": "unsalted butter, cold, cut in small pieces",
+        "short": "cold butter pieces",
+        "qty": 84,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "sugar",
+        "name": "dark brown sugar, packed",
+        "short": "dark brown sugar",
+        "qty": 150,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "replacer",
+        "name": "Bob's Red Mill Egg Replacer",
+        "short": "egg replacer",
+        "qty": 20,
+        "unit": "g",
+        "density": 0.676
+      },
+      {
+        "id": "water",
+        "name": "water (for egg replacer)",
+        "short": "water",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "id": "vanilla",
+        "name": "vanilla extract",
+        "short": "vanilla",
+        "qty": 10,
+        "unit": "ml"
+      },
+      {
+        "id": "choc",
+        "name": "chocolate, coarsely chopped",
+        "short": "chopped chocolate",
+        "qty": 170,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Prep",
+        "text": [
+          "Set racks in the upper and lower thirds of the oven and preheat to {t:190}.",
+          "Line 2 baking sheets with parchment.",
+          "Whisk {i:flour}, {i:salt} and {i:soda} in a bowl; set aside."
+        ]
+      },
+      {
+        "title": "Mix egg replacer",
+        "text": [
+          "Whisk {i:replacer} with {i:water} until smooth.",
+          "Let it thicken while you brown the butter."
+        ],
+        "timer": 60
+      },
+      {
+        "title": "Brown the butter",
+        "text": [
+          "Melt {i:butter1} in a large saucepan over medium heat.",
+          "Swirl and scrape the bottom often until it foams and turns golden brown and nutty, about 4 minutes.",
+          "Pour into a large heatproof bowl and cool 1 minute."
+        ],
+        "timer": 240
+      },
+      {
+        "title": "Add cold butter",
+        "text": [
+          "Stir in {i:butter2} until melted.",
+          "Test one piece first: it should melt quietly, not sizzle."
+        ]
+      },
+      {
+        "title": "Sugar and egg replacer",
+        "text": [
+          "Whisk in {i:sugar} until no lumps remain.",
+          "Add the egg replacer mixture and whisk until smooth, about 30 seconds.",
+          "Whisk in {i:vanilla}."
+        ]
+      },
+      {
+        "title": "Fold",
+        "text": [
+          "With a spatula, fold in the flour mixture just until no dry spots remain.",
+          "Fold in {i:choc}.",
+          "If the dough slumps, stir a few times and rest 5 to 10 minutes until a scoop holds its shape."
+        ]
+      },
+      {
+        "title": "Scoop",
+        "text": [
+          "Scoop {n:16} balls (about 3 tbsp each).",
+          "Divide them between the 2 sheets, well spaced."
+        ]
+      },
+      {
+        "title": "Bake",
+        "text": [
+          "Bake 8 to 10 minutes, until deep golden and firm at the edges.",
+          "Rotate the sheets only if they brown unevenly.",
+          "Cool on the sheets."
+        ],
+        "timer": 540
+      }
+    ],
+    "notes": [
+      "Egg replacer: 2 tbsp powder + 4 tbsp water stands in for 1 egg + 2 yolks (Bob's Red Mill ratios: 1 tbsp + 2 tbsp water per egg, 1½ tsp + 1 tbsp water per yolk).",
+      "Keeps 3 days in an airtight container at room temperature.",
+      "Adapted from Bon Appétit's BA's Best Chocolate Chip Cookies (Chris Morocco)."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Oven and sheets",
+        "text": "Racks in the upper and lower thirds; preheat to {t:190}; line 2 sheets with parchment",
+        "tip": "Two racks let both sheets bake at once; rotate only if they brown unevenly."
+      },
+      "rows": [
+        "flour",
+        "salt",
+        "soda",
+        "replacer",
+        "water",
+        "butter1",
+        "butter2",
+        "sugar",
+        "vanilla",
+        "choc"
+      ],
+      "cols": [
+        [
+          {
+            "id": "dry",
+            "kind": "dry",
+            "title": "Whisk dry",
+            "text": "In a bowl; set aside",
+            "rows": [
+              0,
+              2
+            ],
+            "tip": "Whisking spreads the soda evenly so no cookie tastes soapy."
+          },
+          {
+            "id": "egg",
+            "kind": "wet",
+            "title": "Egg replacer",
+            "text": "Whisk smooth; let it thicken",
+            "rows": [
+              3,
+              4
+            ],
+            "w": 158,
+            "timer": 60,
+            "n": 1,
+            "tip": "It thickens like a beaten egg while you brown the butter."
+          },
+          {
+            "id": "brown",
+            "kind": "oven",
+            "title": "Brown butter",
+            "text": "Medium heat, swirl and scrape, about 4 min",
+            "rows": [
+              5,
+              5
+            ],
+            "w": 158,
+            "timer": 240,
+            "n": 2,
+            "tip": "Pull it off the heat when it smells like toasted nuts and the specks are golden brown; it burns fast after that."
+          }
+        ],
+        [
+          {
+            "id": "cold",
+            "kind": "wet",
+            "title": "Add cold butter",
+            "text": "Pour into a bowl, cool 1 min, stir in the cold butter",
+            "rows": [
+              5,
+              6
+            ],
+            "tip": "Test one piece first: it should melt quietly, not sizzle."
+          }
+        ],
+        [
+          {
+            "id": "sweet",
+            "kind": "combine",
+            "title": "Sugar and replacer",
+            "text": "Whisk in sugar, then the replacer mix 30 sec, then vanilla",
+            "rows": [
+              3,
+              8
+            ],
+            "tip": "Whisk until the sugar has no lumps and the mix looks glossy."
+          }
+        ],
+        [
+          {
+            "id": "fold",
+            "kind": "combine",
+            "title": "Fold",
+            "text": "Flour mix just until no dry spots, then chocolate",
+            "rows": [
+              0,
+              9
+            ],
+            "tip": "To fold: cut down with a spatula, sweep under and turn the bowl. If the dough slumps, rest it 5 to 10 min."
+          }
+        ],
+        [
+          {
+            "id": "scoop",
+            "kind": "prep",
+            "title": "Scoop",
+            "text": "{n:16} balls, about 3 tbsp each, on 2 sheets",
+            "rows": [
+              0,
+              9
+            ],
+            "tip": "Space them well; they spread."
+          }
+        ],
+        [
+          {
+            "id": "bake",
+            "kind": "oven",
+            "title": "Bake",
+            "text": "8 to 10 min, deep golden at the edges; cool on the sheets",
+            "rows": [
+              0,
+              9
+            ],
+            "w": 158,
+            "timer": 540,
+            "n": 7,
+            "tip": "Centers look soft when you take them out; they set as they cool."
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "old-fashioned-pancakes",
+    "title": "Old-Fashioned Pancakes",
+    "tagline": "Fluffy, classic breakfast pancakes.",
+    "servings": 8,
+    "servingLabel": "pancakes",
+    "time": "About 20 minutes",
+    "tags": [
+      "breakfast",
+      "pancakes"
+    ],
+    "ingredients": [
+      {
+        "id": "replacer",
+        "name": "Bob's Red Mill Egg Replacer",
+        "short": "egg replacer",
+        "qty": 10,
+        "unit": "g",
+        "density": 0.676
+      },
+      {
+        "id": "water",
+        "name": "water (for egg replacer)",
+        "short": "water",
+        "qty": 30,
+        "unit": "ml"
+      },
+      {
+        "id": "flour",
+        "name": "all-purpose flour",
+        "short": "flour",
+        "qty": 190,
+        "unit": "g",
+        "density": 0.535
+      },
+      {
+        "id": "bp",
+        "name": "baking powder",
+        "short": "baking powder",
+        "qty": 14,
+        "unit": "g",
+        "density": 0.81
+      },
+      {
+        "id": "sugar",
+        "name": "white sugar",
+        "short": "sugar",
+        "qty": 12.5,
+        "unit": "g",
+        "density": 0.845
+      },
+      {
+        "id": "salt",
+        "name": "fine salt, or more to taste",
+        "short": "salt",
+        "qty": 1.5,
+        "unit": "g",
+        "density": 1.2
+      },
+      {
+        "id": "milk",
+        "name": "milk",
+        "short": "milk",
+        "qty": 296,
+        "unit": "ml"
+      },
+      {
+        "id": "butter",
+        "name": "butter, melted",
+        "short": "melted butter",
+        "qty": 42,
+        "unit": "g",
+        "density": 0.959
+      },
+      {
+        "id": "oil",
+        "name": "oil, for the griddle",
+        "short": "oil",
+        "qty": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Mix egg replacer",
+        "text": [
+          "Whisk {i:replacer} with {i:water} until smooth.",
+          "Let it thicken."
+        ],
+        "timer": 60
+      },
+      {
+        "title": "Dry ingredients",
+        "text": [
+          "Sift or whisk {i:flour}, {i:bp}, {i:sugar} and {i:salt} together in a large bowl.",
+          "Make a well in the center."
+        ]
+      },
+      {
+        "title": "Batter",
+        "text": [
+          "Pour {i:milk}, {i:butter} and the egg replacer mixture into the well.",
+          "Whisk just until smooth."
+        ]
+      },
+      {
+        "title": "Heat the griddle",
+        "text": [
+          "Heat a griddle or pan over medium-high heat.",
+          "Grease it lightly with {i:oil}."
+        ]
+      },
+      {
+        "title": "Cook",
+        "text": [
+          "Pour about {v:60} batter per pancake.",
+          "Cook until bubbles form and the edges look dry, 2 to 3 minutes.",
+          "Flip and cook until browned underneath."
+        ],
+        "timer": 150
+      },
+      {
+        "title": "Repeat",
+        "text": [
+          "Repeat with the rest of the batter, re-oiling the pan as needed.",
+          "Makes about {n:8} pancakes."
+        ]
+      }
+    ],
+    "notes": [
+      "Egg replacer: 1 tbsp powder + 2 tbsp water replaces 1 egg (Bob's Red Mill ratio).",
+      "Adapted from Allrecipes' Good Old-Fashioned Pancakes."
+    ],
+    "map": {
+      "rows": [
+        "replacer",
+        "water",
+        "flour",
+        "bp",
+        "sugar",
+        "salt",
+        "milk",
+        "butter",
+        "oil"
+      ],
+      "cols": [
+        [
+          {
+            "id": "egg",
+            "kind": "wet",
+            "title": "Egg replacer",
+            "text": "Whisk smooth; let it thicken",
+            "rows": [
+              0,
+              1
+            ],
+            "w": 158,
+            "timer": 60,
+            "n": 0,
+            "tip": "Give it a minute to thicken like a beaten egg."
+          },
+          {
+            "id": "dry",
+            "kind": "dry",
+            "title": "Whisk dry",
+            "text": "Sift together; make a well in the center",
+            "rows": [
+              2,
+              5
+            ],
+            "w": 158,
+            "tip": "The well lets the wet ingredients mix in evenly with less whisking."
+          }
+        ],
+        [
+          {
+            "id": "batter",
+            "kind": "combine",
+            "title": "Batter",
+            "text": "Milk, butter and replacer into the well; whisk just smooth",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "A few small lumps are fine; overmixing makes pancakes tough."
+          }
+        ],
+        [
+          {
+            "id": "heat",
+            "kind": "oven",
+            "title": "Heat griddle",
+            "text": "Medium-high; grease lightly",
+            "rows": [
+              8,
+              8
+            ],
+            "tip": "Ready when a drop of water dances and sizzles away."
+          }
+        ],
+        [
+          {
+            "id": "cook",
+            "kind": "oven",
+            "title": "Cook",
+            "text": "{v:60} per pancake; flip when bubbles form and edges look dry",
+            "rows": [
+              0,
+              8
+            ],
+            "w": 158,
+            "timer": 150,
+            "n": 4,
+            "tip": "Flip once only. The second side needs about half as long."
+          }
+        ],
+        [
+          {
+            "id": "repeat",
+            "kind": "prep",
+            "title": "Repeat",
+            "text": "Re-oil as needed; makes about {n:8}",
+            "rows": [
+              0,
+              8
+            ],
+            "tip": "Keep cooked pancakes warm in a low oven, loosely covered."
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "mascarpone-whipped-cream",
+    "title": "Mascarpone Whipped Cream Frosting",
+    "tagline": "Light, eggless, gelatin free cream frosting. Half batch (about 2.5 cups), enough to frost the top and sides of a 10 × 8 inch sheet cake.",
+    "servings": 1,
+    "servingLabel": "half batch",
+    "time": "15 minutes",
+    "tags": [
+      "frosting",
+      "eggless",
+      "Vyāsa Puja"
+    ],
+    "ingredients": [
+      {
+        "id": "cream",
+        "name": "heavy cream, cold",
+        "short": "cold heavy cream",
+        "qty": 296,
+        "unit": "ml"
+      },
+      {
+        "id": "masc",
+        "name": "mascarpone, cold",
+        "short": "mascarpone",
+        "qty": 113,
+        "unit": "g"
+      },
+      {
+        "id": "psugar",
+        "name": "powdered sugar",
+        "short": "powdered sugar",
+        "qty": 50,
+        "unit": "g",
+        "density": 0.56
+      },
+      {
+        "id": "vanilla",
+        "name": "vanilla extract",
+        "short": "vanilla",
+        "qty": 0.75,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Chill the tools",
+        "text": [
+          "Put the bowl and whisk in the freezer for 10 minutes.",
+          "Keep the cream and mascarpone in the fridge until you use them."
+        ],
+        "timer": 600
+      },
+      {
+        "title": "Beat the base",
+        "text": [
+          "Beat {i:masc}, {i:psugar} and {i:vanilla} until smooth."
+        ]
+      },
+      {
+        "title": "Whip",
+        "text": [
+          "Pour in {i:cream}.",
+          "Whip to stiff peaks.",
+          "Stop as soon as it holds; overwhipping turns it grainy."
+        ]
+      },
+      {
+        "title": "Use",
+        "text": [
+          "Frost the top and sides of a fully cooled cake right away.",
+          "For a 12 × 10 inch cake, make 1.5×.",
+          "It holds well chilled."
+        ]
+      }
+    ],
+    "notes": [
+      "One 8 oz tub of mascarpone makes two half batches.",
+      "Backup: cream cheese frosting (8 oz block cream cheese, 1 stick softened butter, 2 tsp vanilla, 1.5 cups powdered sugar). Use full fat block cream cheese; some light or whipped tubs contain gelatin."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Chill tools",
+        "text": "Bowl and whisk in the freezer; keep the cream and mascarpone in the fridge",
+        "timer": 600,
+        "n": 0,
+        "tip": "Cold bowl, cold cream: whipped cream holds much better and will not turn buttery."
+      },
+      "rows": [
+        "masc",
+        "psugar",
+        "vanilla",
+        "cream"
+      ],
+      "cols": [
+        [
+          {
+            "id": "beat",
+            "kind": "wet",
+            "title": "Beat smooth",
+            "text": "Low, then medium, about 30 sec",
+            "rows": [
+              0,
+              2
+            ],
+            "tip": "Start on low so the sugar does not fly, then medium just until smooth and lump free."
+          }
+        ],
+        [
+          {
+            "id": "whip",
+            "kind": "combine",
+            "title": "Whip",
+            "text": "Pour in cream; whip to stiff peaks",
+            "rows": [
+              0,
+              3
+            ],
+            "tip": "Stiff peak: lift the whisk and the tip stands straight up. Stop right there; overwhipping makes it grainy."
+          }
+        ],
+        [
+          {
+            "id": "use",
+            "kind": "cool",
+            "title": "Frost and chill",
+            "text": "Coat the cold cake right away",
+            "rows": [
+              0,
+              3
+            ],
+            "tip": "Frost straight from the bowl and refrigerate the cake. For a 12 × 10 inch cake, make 1.5×."
+          }
+        ]
+      ]
+    },
+    "tips": [
+      {
+        "title": "Stabilized cream for piped stars",
+        "items": [
+          [
+            "Ratio by mascarpone weight",
+            "Weigh the mascarpone, then use 2.6× that weight in heavy cream, 0.45× in confectioners sugar and about 3% in vanilla. Example: 100 g mascarpone takes 260 g cream, 45 g sugar and 3 g (about ¾ tsp) vanilla."
+          ],
+          [
+            "Beat the base first",
+            "Beat the mascarpone, sugar and vanilla until smooth and lump free before any cream goes in. Lumps of cold mascarpone never smooth out once the cream is added."
+          ],
+          [
+            "Then add cold cream",
+            "Pour in the cream straight from the fridge and whip. Cold fat traps air and holds it; warm cream stays soft."
+          ],
+          [
+            "Do not thin the ratio",
+            "Adding extra cream to stretch it makes soft, slumping stars. The mascarpone is what keeps the ridges crisp, so if you need more, scale everything up together."
+          ]
+        ]
+      },
+      {
+        "title": "Plain base coat",
+        "items": [
+          [
+            "Simple whipped cream",
+            "Use heavy cream with about 10% of its weight in confectioners sugar (100 g cream takes 10 g sugar), whipped to stiff peaks. It spreads smoothly and costs less than the stabilized cream."
+          ],
+          [
+            "Fill the dip first",
+            "If the cake sank in the middle, fill the dip with cream until the top is level, then spread a thin coat over the top and sides. A level base makes the piping sit evenly."
+          ],
+          [
+            "Keep crumbs out",
+            "Brush loose crumbs off the cake before frosting. Keep the spatula on the cream, never touching the cake, so crumbs do not get dragged into the coat."
+          ],
+          [
+            "Freeze before piping",
+            "Freeze the coated cake 10 minutes. A firm surface lets the stars sit on top without sinking or smearing the coat."
+          ]
+        ]
+      },
+      {
+        "title": "Whipping",
+        "items": [
+          [
+            "Chill your tools",
+            "Put the bowl and beaters in the freezer for 10 minutes. Cold metal keeps the cream cold while it whips."
+          ],
+          [
+            "Wide bowl",
+            "With a small amount in a wide bowl, tilt the bowl so the cream pools around the beaters, and start on low so it does not splash. Raise the speed once it thickens."
+          ],
+          [
+            "Know when it is done",
+            "Stop when the peak stands straight up when you lift the beaters, the beaters leave clear tracks, and the surface looks smooth and matte rather than glossy."
+          ],
+          [
+            "Rescue overwhipped cream",
+            "If it turns grainy, fold in 1 to 2 tbsp of liquid cream by hand until smooth again. Do not beat it further; that turns it to butter."
+          ],
+          [
+            "Re-whipping chilled cream",
+            "Cream that has been in the fridge stiffens. Loosen it with a hand whisk only; a mixer will overwhip it in seconds."
+          ]
+        ]
+      },
+      {
+        "title": "Piping",
+        "items": [
+          [
+            "Tip",
+            "Use a closed star tip (1M or 2D style) for rosettes. Closed teeth curl inward and give deeper, sharper ridges than an open star."
+          ],
+          [
+            "Rosettes",
+            "Pipe rosettes about 1.25 inches across, touching each other, starting in the center and spiralling out. Fill any gaps with small single stars so no cake shows."
+          ],
+          [
+            "Fill the bag half full",
+            "A half-full bag is easier to control and your hand does not warm the cream as much. Twist the top closed and squeeze from the top."
+          ],
+          [
+            "Sides",
+            "Pipe a row of small stars along the bottom edge to cover the seam between cake and board."
+          ],
+          [
+            "Clean edges",
+            "Slide parchment strips under the cake edges before frosting, and pull them out after piping. The board stays clean."
+          ]
+        ]
+      },
+      {
+        "title": "Color",
+        "items": [
+          [
+            "Plain white",
+            "White looks clean and keeps the focus on the cake."
+          ],
+          [
+            "Optional saffron accents",
+            "For a few pale saffron stars, tint a small portion of the cream."
+          ],
+          [
+            "Add gel at the end",
+            "Add gel color only in the last seconds of whipping, so you do not have to beat the cream longer to mix it in."
+          ]
+        ]
+      },
+      {
+        "title": "Overnight storage",
+        "items": [
+          [
+            "Chill uncovered first",
+            "Chill the piped cake uncovered for 30 minutes so the stars firm up before anything touches them."
+          ],
+          [
+            "Then tent with foil",
+            "Tent foil over the cake and crimp it to the tray edges, so it does not rest on the stars and the cake does not pick up fridge smells."
+          ],
+          [
+            "Toothpicks hold the foil up",
+            "Push a few toothpicks between the stars to hold the foil off the top. In the morning, cover the small holes with a star or a little cream."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kesar-pista-badam-shrikhand",
+    "title": "Kesar Pista Badam Shrikhand",
+    "tagline": "Saffron, cardamom, pistachio and almond shrikhand from hung Greek yogurt. About 500 g, 4 to 5 small bowls.",
+    "servings": 5,
+    "servingLabel": "small bowls",
+    "time": "20 minutes hands on, plus 8 to 10 hours hanging",
+    "tags": [
+      "dessert",
+      "no bake",
+      "Vyāsa Puja"
+    ],
+    "ingredients": [
+      {
+        "id": "yogurt",
+        "name": "plain whole milk Greek yogurt",
+        "short": "Greek yogurt",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "id": "psugar",
+        "name": "powdered sugar, to taste",
+        "short": "powdered sugar",
+        "qty": 55,
+        "unit": "g",
+        "density": 0.56
+      },
+      {
+        "id": "saffron",
+        "name": "saffron",
+        "short": "saffron",
+        "qty": 15,
+        "unit": "pc",
+        "unitLabel": "strands"
+      },
+      {
+        "id": "milk",
+        "name": "warm milk (saffron soak)",
+        "short": "warm milk",
+        "qty": 15,
+        "unit": "ml"
+      },
+      {
+        "id": "cardamom",
+        "name": "freshly ground cardamom",
+        "short": "cardamom",
+        "qty": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "id": "nutmeg",
+        "name": "nutmeg (optional)",
+        "short": "nutmeg",
+        "qty": 1,
+        "unit": "pinch"
+      },
+      {
+        "id": "pista",
+        "name": "pistachios, slivered or chopped (plus extra for garnish)",
+        "short": "pistachios",
+        "qty": 2,
+        "unit": "tbsp"
+      },
+      {
+        "id": "badam",
+        "name": "almonds, slivered or chopped (plus extra for garnish)",
+        "short": "almonds",
+        "qty": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Hang the yogurt (night before)",
+        "text": [
+          "Line a strainer with cheesecloth over a bowl.",
+          "Add {i:yogurt}.",
+          "Cover and refrigerate overnight."
+        ],
+        "timer": 32400
+      },
+      {
+        "title": "Soak the saffron",
+        "text": [
+          "Soak {i:saffron} in {i:milk} for 20 minutes."
+        ],
+        "timer": 1200
+      },
+      {
+        "title": "Whisk (next morning)",
+        "text": [
+          "Discard the whey.",
+          "Whisk the thick yogurt until silky."
+        ]
+      },
+      {
+        "title": "Flavor",
+        "text": [
+          "Add {i:psugar}, the saffron milk, {i:cardamom} and {i:nutmeg}.",
+          "Stir in half the {i:pista} and {i:badam}.",
+          "Taste and adjust.",
+          "Cover and chill."
+        ]
+      },
+      {
+        "title": "Garnish (to serve)",
+        "text": [
+          "Top with the remaining nuts and a few saffron strands.",
+          "Keep cold until serving."
+        ]
+      }
+    ],
+    "notes": [
+      "Grinding cardamom: add about 1 tsp of the recipe's sugar to the seeds in the mortar or spice grinder. The sugar crystals act as grit, so the seeds grind finer, and they soak up the oils so the powder does not stick or clump.",
+      "Homemade style: use 750 g regular whole milk yogurt and hang it 10 to 12 hours instead.",
+      "Saffron, cardamom and nuts are cheapest at an Indian grocery.",
+      "Lightly toast the garnish nuts the night before."
+    ],
+    "map": {
+      "prep": {
+        "id": "prep",
+        "kind": "prep",
+        "title": "Set up (night before)",
+        "text": "Line a strainer with cheesecloth over a bowl",
+        "tip": "Use a strainer that sits well above the bowl so the whey can drain freely."
+      },
+      "rows": [
+        "yogurt",
+        "saffron",
+        "milk",
+        "psugar",
+        "cardamom",
+        "nutmeg",
+        "pista",
+        "badam"
+      ],
+      "cols": [
+        [
+          {
+            "id": "hang",
+            "kind": "cool",
+            "title": "Hang",
+            "text": "Overnight in the fridge, covered",
+            "rows": [
+              0,
+              0
+            ],
+            "w": 158,
+            "timer": 32400,
+            "n": 0,
+            "tip": "8 to 10 hours. The longer it hangs, the thicker the shrikhand."
+          },
+          {
+            "id": "soak",
+            "kind": "wet",
+            "title": "Soak saffron",
+            "text": "In warm milk, 20 min",
+            "rows": [
+              1,
+              2
+            ],
+            "w": 158,
+            "timer": 1200,
+            "n": 1,
+            "tip": "Crush the strands lightly between your fingers first for deeper color."
+          }
+        ],
+        [
+          {
+            "id": "whisk",
+            "kind": "wet",
+            "title": "Whisk",
+            "text": "Discard whey; whisk silky",
+            "rows": [
+              0,
+              0
+            ],
+            "tip": "Whisk 1 to 2 minutes, or press through a sieve for a perfectly smooth texture."
+          }
+        ],
+        [
+          {
+            "id": "flavor",
+            "kind": "combine",
+            "title": "Flavor",
+            "text": "Fold in sugar, saffron milk, spices and half the nuts; taste",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "To fold: cut down the middle with a spatula, sweep under, lift and turn the bowl. It keeps the yogurt thick."
+          }
+        ],
+        [
+          {
+            "id": "chill",
+            "kind": "cool",
+            "title": "Chill",
+            "text": "Cover and refrigerate",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "Overnight chilling lets the saffron and cardamom bloom."
+          }
+        ],
+        [
+          {
+            "id": "garnish",
+            "kind": "prep",
+            "title": "Garnish",
+            "text": "Remaining nuts and a few saffron strands; keep cold",
+            "rows": [
+              0,
+              7
+            ],
+            "tip": "Garnish just before serving so the nuts stay crisp; keep cold."
+          }
+        ]
+      ]
+    }
+  }
+]

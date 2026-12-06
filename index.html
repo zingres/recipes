@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFE9DC; --card: #F8F4EA; --ink: #2B2620; --ink-soft: #5A5245;
+    --brick: #7A3B2E; --brick-deep: #5E2C22; --tan: #8C826D; --line: #D8CFBB;
+    --gold: #B08A3E; --done: #A69C87; --hl: #F1E3C4; --head: #2B2620; --head-ink: #EFE9DC;
+  }
+  [data-theme="dark"] {
+    --paper: #1A1714; --card: #24201B; --ink: #ECE5D6; --ink-soft: #BDB4A2;
+    --brick: #D98A6F; --brick-deep: #E7A189; --tan: #9A907C; --line: #3A342C;
+    --gold: #D1AA5C; --done: #6E665A; --hl: #3A2F1E; --head: #0F0D0B; --head-ink: #ECE5D6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--brick); }
+  button { font: inherit; color: inherit; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  header { background: var(--head); color: var(--head-ink); padding: 1rem 1.1rem 1.6rem; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; max-width: 760px; margin: 0 auto .9rem; }
+  .topbar a { color: var(--gold); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--gold); border-radius: 999px; padding: .3rem .8rem; }
+  .topbar a:hover { background: var(--gold); color: var(--head); }
+  .icon-btn { background: transparent; border: 1px solid rgba(236,229,214,.3); color: var(--head-ink); border-radius: 999px; padding: .3rem .7rem; font-family: 'IBM Plex Mono', monospace; font-size: .75rem; cursor: pointer; }
+  .hero { max-width: 760px; margin: 0 auto; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 .5rem; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; margin: 0 0 .4rem; }
+  .sub { color: #C9C2B2; font-style: italic; margin: 0; }
+  .meta { font-family: 'IBM Plex Mono', monospace; font-size: .75rem; color: #C9C2B2; margin-top: .7rem; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 1.2rem 1.1rem 4rem; }
+
+  /* list */
+  .search { width: 100%; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: inherit; margin-bottom: 1rem; }
+  .rcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: .8rem; text-decoration: none; color: var(--ink); }
+  .rcard:hover { border-color: var(--brick); }
+  .rcard h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.3rem; margin: 0 0 .2rem; }
+  .rcard p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+  .tags { margin-top: .5rem; display: flex; gap: .35rem; flex-wrap: wrap; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .5rem; color: var(--tan); }
+
+  /* controls */
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); padding: .6rem 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+  .group { display: flex; align-items: center; gap: .35rem; }
+  .label { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tan); }
+  .stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; background: var(--card); overflow: hidden; }
+  .stepper button { border: 0; background: transparent; width: 2.2rem; height: 2.2rem; font-size: 1.2rem; cursor: pointer; color: var(--brick); }
+  .stepper input { width: 3rem; height: 2.2rem; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: transparent; color: var(--ink); text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: .95rem; -moz-appearance: textfield; }
+  .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: transparent; padding: .45rem .7rem; font-family: 'IBM Plex Mono', monospace; font-size: .78rem; cursor: pointer; color: var(--ink-soft); }
+  .seg button.on { background: var(--brick); color: var(--paper); }
+  .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .35rem .65rem; font-family: 'IBM Plex Mono', monospace; font-size: .74rem; cursor: pointer; color: var(--ink-soft); }
+  .chip.on { border-color: var(--brick); color: var(--brick); }
+
+  h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.35rem; margin: 1.6rem 0 .6rem; display: flex; justify-content: space-between; align-items: baseline; }
+  h3 small { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; color: var(--tan); font-weight: 400; }
+
+  .check { list-style: none; margin: 0; padding: 0; }
+  .check li { display: flex; gap: .75rem; align-items: flex-start; padding: .6rem .2rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .box { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; margin-top: .15rem; border: 2px solid var(--tan); border-radius: 5px; display: grid; place-items: center; transition: all .12s; }
+  li.done .box { background: var(--brick); border-color: var(--brick); }
+  li.done .box::after { content: ""; width: .35rem; height: .7rem; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px); }
+  li.done .txt { color: var(--done); text-decoration: line-through; text-decoration-thickness: 1px; }
+  li.done .txt .q { background: transparent; color: var(--done); }
+  .txt { flex: 1; }
+  .amt { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: .92rem; color: var(--brick); margin-right: .35rem; }
+  li.done .amt { color: var(--done); }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; }
+  .stitle { font-weight: 600; display: block; }
+  .stitle::before { content: counter(s) ". "; font-family: 'IBM Plex Mono', monospace; color: var(--tan); font-weight: 400; }
+  .q { background: var(--hl); color: var(--ink); border-radius: 3px; padding: 0 .2rem; font-weight: 600; white-space: nowrap; }
+  .tw { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+  .timer { border: 2px solid var(--brick); background: var(--card); border-radius: 12px; padding: .7rem 1.2rem; min-height: 3.2rem; font-family: 'IBM Plex Mono', monospace; font-size: 1.35rem; font-weight: 600; cursor: pointer; color: var(--brick); }
+  .treset { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: .7rem 1rem; min-height: 3.2rem; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; cursor: pointer; color: var(--ink-soft); }
+  .timer.run { background: var(--brick); color: var(--paper); border-color: var(--brick); }
+  .timer.ring { background: var(--gold); color: #1A1714; border-color: var(--gold); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
+
+  .notes { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: .4rem 1.1rem .4rem 2.2rem; }
+  .notes li { padding-left: .2rem; }
+  .notes li { margin: .5rem 0; color: var(--ink-soft); }
+  .foot { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  ul.subl { margin: .25rem 0 0; padding-left: 1.1rem; list-style: disc; }
+  .check ul.subl li { display: list-item; padding: .1rem 0; border: 0; cursor: inherit; counter-increment: none; }
+  /* recipe map */
+  .k-prep { --k: #2F8F83; } .k-wet { --k: #3B6FB6; } .k-dry { --k: #C98314; } .k-combine { --k: #7A4FA3; } .k-oven { --k: #D9583F; } .k-cool { --k: #5E7686; }
+  .done.k-prep, .done.k-wet, .done.k-dry, .done.k-combine, .done.k-oven, .done.k-cool, .mbox.done, .mlab.done { --k: #3E9B4F; }
+  .maphint { color: var(--ink-soft); font-size: .9rem; margin: .2rem 0 .7rem; }
+  .mapscroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .4rem; }
+  .mgrid { --lab: 134px; display: grid; row-gap: 6px; width: max-content; }
+  @media (max-width: 600px) { .mgrid { --lab: 110px; } .mlab { font-size: .8rem; padding: .35rem .4rem; } }
+  .mlab { position: sticky; left: 0; z-index: 2; background: color-mix(in srgb, var(--k) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--k) 45%, var(--line)); border-left: 6px solid var(--k); border-radius: 8px; padding: .4rem .5rem; font-size: .86rem; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+  .mlab b { font-family: 'IBM Plex Mono', monospace; font-size: .82rem; color: var(--ink); }
+  .mlab.done span, .mbox.done .mx { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .mlab.done b::before, .mbox.done .mt::before { content: "✓ "; color: var(--k); }
+  .mbox { background: color-mix(in srgb, var(--k) 22%, var(--card)); border: 2px solid var(--k); border-radius: 10px; padding: .45rem .5rem .5rem; font-size: .86rem; line-height: 1.3; cursor: pointer; position: relative; display: flex; flex-direction: column; gap: .3rem; }
+  .mbox .mt { font-weight: 700; font-size: .92rem; padding-right: 1.6rem; }
+  .mbox .mx b { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; }
+  .mbox .info { position: absolute; top: .3rem; right: .3rem; width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1.5px solid var(--k); background: var(--card); color: var(--ink); font-weight: 700; font-size: .85rem; line-height: 1; cursor: pointer; padding: 0; }
+  .mbox .info.on { background: var(--k); color: #fff; }
+  .mprep .info { position: sticky; left: calc(var(--lab) + 10px); top: auto; right: auto; order: 5; align-self: flex-start; }
+  .mprep .mt { padding-right: 0; }
+  .mbox .tw { margin-top: .2rem; }
+  .mbox .timer { width: 100%; padding: .55rem .5rem; font-size: 1.25rem; }
+  .mbox .treset { width: 100%; padding: .45rem; min-height: 2.6rem; }
+  .mprep > .mt, .mprep > .mx, .mprep > .tw { position: sticky; left: calc(var(--lab) + 10px); max-width: min(560px, calc(100vw - var(--lab) - 80px)); }
+  .arr { display: flex; align-items: center; padding: 0 3px; }
+  .arr i { flex: 1; min-width: 6px; height: 10px; background: var(--k); border-radius: 3px 0 0 3px; }
+  .arr b { flex: none; width: 15px; height: 26px; background: var(--k); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .arr.fat i { height: 18px; }
+  .arr.fat b { width: 18px; height: 38px; }
+  .mtip { margin-top: .7rem; background: color-mix(in srgb, var(--k) 14%, var(--card)); border: 1px solid var(--line); border-left: 6px solid var(--k); border-radius: 8px; padding: .6rem .8rem; }
+  .mtip strong { display: block; margin-bottom: .1rem; }
+  .tipg h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.05rem; margin: 1rem 0 .4rem; color: var(--brick); }
+  .tipg li strong { color: var(--ink); }
+  .msg { text-align: center; color: var(--tan); padding: 2rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a href="#" id="homeLink">← All Recipes</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode">Dark</button>
+  </div>
+  <div class="hero" id="hero"></div>
+</header>
+<main id="app"><p class="msg">Loading recipes…</p></main>
+
+<script>
+(function () {
+  // ---------- storage (safe) ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // ---------- theme ----------
+  const themeBtn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+  }
+  let theme = store.get('rx-theme', null) ||
+    (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(theme);
+  themeBtn.onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; store.set('rx-theme', theme); applyTheme(theme); };
+
+  // ---------- units ----------
+  const ML = { tsp: 4.92892, tbsp: 14.7868, cup: 236.588 };
+  const GLYPH = { '1/8': '⅛', '1/4': '¼', '1/3': '⅓', '3/8': '⅜', '1/2': '½', '5/8': '⅝', '2/3': '⅔', '3/4': '¾', '7/8': '⅞' };
+
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function frac(x, dens) {
+    // nearest value using given denominators; returns {txt, val}
+    let best = { val: Math.round(x), err: Math.abs(x - Math.round(x)) };
+    dens.forEach(d => { const v = Math.round(x * d) / d; const e = Math.abs(x - v); if (e < best.err - 1e-9) best = { val: v, err: e }; });
+    const v = best.val, w = Math.floor(v + 1e-9), r = v - w;
+    let txt = w ? String(w) : '';
+    if (r > 1e-9) {
+      let d = dens.find(dd => Math.abs(r * dd - Math.round(r * dd)) < 1e-6) || 8;
+      let n = Math.round(r * d); const g = gcd(n, d); n /= g; d /= g;
+      txt += GLYPH[n + '/' + d] || (n + '/' + d);
+    }
+    return { txt: txt || '0', val: v, err: best.err };
+  }
+  const plural = (v, s, p) => (v > 1 + 1e-9 ? p : s);
+
+  function volUS(ml) {
+    if (ml >= ML.cup * 0.24) {
+      const c = ml / ML.cup;
+      const q = frac(c, [2, 3, 4]);
+      if (q.err * ML.cup <= ML.tbsp * 0.5) return q.txt + ' ' + plural(q.val, 'cup', 'cups');
+      const base = Math.floor(c * 4) / 4;
+      const rest = frac((ml - base * ML.cup) / ML.tbsp, [2]);
+      return frac(base, [4]).txt + ' ' + plural(base, 'cup', 'cups') + (rest.val ? ' + ' + rest.txt + ' tbsp' : '');
+    }
+    if (ml >= ML.tbsp * 0.95) {
+      const t = ml / ML.tbsp, q = frac(t, [2]);
+      if (q.err * 3 <= 0.2) return q.txt + ' tbsp';
+      const w = Math.floor(t), r = frac((ml - w * ML.tbsp) / ML.tsp, [2, 4]);
+      return w + ' tbsp' + (r.val ? ' + ' + r.txt + ' tsp' : '');
+    }
+    return frac(ml / ML.tsp, [2, 4, 8]).txt + ' tsp';
+  }
+  function num(v) {
+    if (v >= 100) return Math.round(v).toLocaleString();
+    if (v >= 10) return String(Math.round(v));
+    return String(Math.round(v * 2) / 2);
+  }
+  function weightUS(g) {
+    const oz = g / 28.3495;
+    if (oz >= 16) return (Math.round(oz / 16 * 100) / 100) + ' lb';
+    return (oz >= 10 ? Math.round(oz) : Math.round(oz * 4) / 4) + ' oz';
+  }
+  function metric(v, unit) {
+    if (unit === 'g') return v >= 1000 ? (Math.round(v / 10) / 100) + ' kg' : num(v) + ' g';
+    if (unit === 'ml') return v >= 1000 ? (Math.round(v / 10) / 100) + ' L' : num(v) + ' ml';
+    return null;
+  }
+  function amount(ing, factor, sys) {
+    const v = ing.qty * factor;
+    if (!ing.unit || ing.unit === 'pc') return frac(v, [2, 4]).txt + (ing.unitLabel ? ' ' + ing.unitLabel : '');
+    if (ing.unit === 'g' || ing.unit === 'ml') {
+      if (sys === 'metric') return metric(v, ing.unit);
+      if (ing.unit === 'ml') return volUS(v);
+      return ing.density ? volUS(v / ing.density) : weightUS(v);
+    }
+    // other units (tsp, tbsp, cup, pinch...) shown as written, scaled
+    return frac(v, [2, 4]).txt + ' ' + ing.unit;
+  }
+  function tempTxt(c, sys) { return sys === 'metric' ? c + ' °C' : (Math.round((c * 9 / 5 + 32) / 25) * 25) + ' °F'; }
+
+  // ---------- data ----------
+  let RECIPES = [];
+  const app = document.getElementById('app');
+  const hero = document.getElementById('hero');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  fetch('recipes.json', { cache: 'no-cache' })
+    .then(r => r.json())
+    .then(d => { RECIPES = d; route(); })
+    .catch(() => { app.innerHTML = '<p class="msg">Could not load recipes.</p>'; });
+
+  window.addEventListener('hashchange', route);
+  document.getElementById('homeLink').onclick = e => { e.preventDefault(); location.hash = ''; };
+
+  function route() {
+    stopTimers();
+    const slug = decodeURIComponent(location.hash.slice(1));
+    const r = RECIPES.find(x => x.slug === slug);
+    if (r) renderRecipe(r); else renderList();
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- list ----------
+  function renderList() {
+    document.title = 'Recipes';
+    hero.innerHTML = '<p class="eyebrow">Kitchen notebook</p><h1>Recipes</h1><p class="sub">Tap a recipe, set the quantity and units, and tick things off as you cook.</p>';
+    app.innerHTML = (RECIPES.length > 5 ? '<input class="search" id="q" placeholder="Search recipes" type="search">' : '') + '<div id="list"></div>';
+    const draw = (term) => {
+      const t = (term || '').toLowerCase();
+      const items = RECIPES.filter(r => !t || (r.title + ' ' + (r.tags || []).join(' ')).toLowerCase().includes(t));
+      document.getElementById('list').innerHTML = items.map(r =>
+        `<a class="rcard" href="#${encodeURIComponent(r.slug)}"><h2>${esc(r.title)}</h2><p>${esc(r.tagline || '')}</p>
+         <div class="tags">${(r.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></a>`).join('') ||
+        '<p class="msg">No match.</p>';
+    };
+    draw('');
+    const q = document.getElementById('q');
+    if (q) q.oninput = () => draw(q.value);
+  }
+
+  // ---------- recipe ----------
+  function renderRecipe(r) {
+    document.title = r.title;
+    const key = 'rx-' + r.slug;
+    const st = Object.assign({ servings: r.servings, sys: 'metric', ing: {}, step: {} }, store.get(key, {}));
+    const save = () => store.set(key, st);
+    const byId = {}; r.ingredients.forEach(i => byId[i.id] = i);
+
+    hero.innerHTML = `<p class="eyebrow">Recipe</p><h1>${esc(r.title)}</h1><p class="sub">${esc(r.tagline || '')}</p>` +
+      (r.time ? `<div class="meta">${esc(r.time)}</div>` : '');
+
+    const label = r.servingLabel || 'servings';
+    app.innerHTML = `
+      <div class="controls">
+        <div class="group"><span class="label">Makes</span>
+          <div class="stepper"><button id="minus" aria-label="Fewer">−</button><input id="srv" type="number" inputmode="decimal" min="1"><button id="plus" aria-label="More">+</button></div>
+          <span class="label">${esc(label)}</span></div>
+        <div class="group" id="mult"></div>
+        <div class="group"><div class="seg" id="sys"><button data-s="metric">Metric</button><button data-s="us">US</button></div></div>
+      </div>
+      <div id="mapView" hidden></div>
+      <div id="listView"><h3>Ingredients <small id="ingCount"></small></h3><ul class="check" id="ing"></ul>
+      <h3>Steps <small id="stepCount"></small></h3><ol class="check steps" id="steps"></ol></div>
+      ${r.tips && r.tips.length ? '<h3>Tips for success</h3>' + r.tips.map(g => `<div class="tipg"><h4>${esc(g.title)}</h4><ul class="notes">` + g.items.map(it => `<li><strong>${esc(it[0])}:</strong> ${esc(it[1])}</li>`).join('') + '</ul></div>').join('') : ''}
+      ${r.notes && r.notes.length ? '<h3>Notes</h3><ul class="notes">' + r.notes.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>' : ''}
+      <div class="foot"><button class="chip" id="reset">Clear checkmarks</button><button class="chip" id="wake">Keep screen on: off</button><a class="chip" href="#" style="text-decoration:none">All recipes</a></div>`;
+
+    const srv = document.getElementById('srv');
+    const multEl = document.getElementById('mult');
+    const mults = [0.5, 1, 2, 3, 4];
+    st.map = st.map || {};
+    let tipId = null;
+    function renderMap() {
+      const mv = document.getElementById('mapView'), lv = document.getElementById('listView');
+      lv.hidden = false;
+      if (!r.map) { mv.hidden = true; return; }
+      mv.hidden = false;
+      const f = st.servings / r.servings, m = r.map, cols = m.cols, top = m.prep ? 2 : 1;
+      const tok = txt => esc(txt).replace(/\{([intwv]):([^}]+)\}/g, (x, k, v) => {
+        if (k === 'i') { const i = byId[v]; return i ? `<b>${esc(amount(i, f, st.sys))}</b> ${esc(i.short || i.name)}` : x; }
+        if (k === 't') return `<b>${tempTxt(parseFloat(v), st.sys)}</b>`;
+        if (k === 'n') return `<b>${frac(parseFloat(v) * f, [2]).txt}</b>`;
+        if (k === 'w') return `<b>${st.sys === 'metric' ? metric(parseFloat(v), 'g') : weightUS(parseFloat(v))}</b>`;
+        if (k === 'v') return `<b>${st.sys === 'metric' ? metric(parseFloat(v), 'ml') : volUS(parseFloat(v))}</b>`;
+        return x;
+      });
+      const timerHtml = b => b.timer ? `<span class="tw"><button class="timer" data-t="${b.timer}" data-n="${b.n}">⏱ ${fmtTime(b.timer)}</button><button class="treset" data-n="${b.n}" hidden>↺ Reset</button></span>` : '';
+      const boxHtml = (b, style, extra) => `<div class="mbox k-${b.kind} ${st.map[b.id] ? 'done' : ''} ${extra || ''}" data-b="${b.id}" style="${style}">
+        <button class="info ${tipId === b.id ? 'on' : ''}" data-tip="${b.id}" aria-label="How to">i</button>
+        <span class="mt">${esc(b.title)}</span><span class="mx">${tok(b.text)}</span>${timerHtml(b)}</div>`;
+      const all = {}; if (m.prep) all[m.prep.id] = m.prep; cols.forEach(c => c.forEach(b => all[b.id] = b));
+      const kindOf = {}; cols.forEach(c => c.forEach(b => { for (let x = b.rows[0]; x <= b.rows[1]; x++) if (!kindOf[x]) kindOf[x] = b.kind; }));
+      const widths = cols.map(c => Math.max(...c.map(b => b.w || 112)));
+      const tpl = ['var(--lab)'].concat(...widths.map(w => ['34px', w + 'px'])).join(' ');
+      const AC = c => 2 + c * 2, BC = c => 3 + c * 2;
+      let h = '';
+      if (m.prep) {
+        h += `<div class="mlab k-${m.prep.kind}" style="grid-row:1;grid-column:1;cursor:default"><b>Prep</b><span>before you start</span></div>`;
+        h += boxHtml(m.prep, 'grid-row:1;grid-column:2 / -1', 'mprep');
+      }
+      m.rows.forEach((id, x) => {
+        const i = byId[id];
+        h += `<div class="mlab k-${kindOf[x] || 'prep'} ${st.ing[id] ? 'done' : ''}" data-i="${id}" style="grid-row:${x + top};grid-column:1"><b>${esc(amount(i, f, st.sys))}</b><span>${esc(i.short || i.name)}</span></div>`;
+      });
+      const last = m.rows.map(() => -1);
+      cols.forEach((c, ci) => c.forEach(b => {
+        const [a, z] = b.rows;
+        let r0 = a;
+        while (r0 <= z) {
+          const L = last[r0]; let r1 = r0;
+          if (L >= 0) while (r1 + 1 <= z && last[r1 + 1] === L) r1++;
+          const from = L < 0 ? 2 : BC(L) + 1;
+          h += `<div class="arr k-${b.kind} ${L === ci - 1 && L >= 0 ? 'fat' : ''} ${st.map[b.id] ? 'done' : ''}" style="grid-row:${r0 + top} / ${r1 + top + 1};grid-column:${from} / ${AC(ci) + 1}"><i></i><b></b></div>`;
+          r0 = r1 + 1;
+        }
+        h += boxHtml(b, `grid-row:${a + top} / ${z + top + 1};grid-column:${BC(ci)}`);
+        for (let x = a; x <= z; x++) last[x] = ci;
+      }));
+      const tb = tipId && all[tipId];
+      mv.innerHTML = `<h3>Recipe map <small>${Object.keys(all).filter(k => st.map[k]).length} / ${Object.keys(all).length}</small></h3>
+        <p class="maphint">Follow the arrows left to right (swipe sideways on a phone). Tap a box when it is done (it turns green); tap again to undo. Tap <b>i</b> for a quick how-to.</p>
+        <div class="mapscroll"><div class="mgrid" style="grid-template-columns:${tpl}">${h}</div></div>
+        ${tb ? `<div class="mtip k-${tb.kind}"><strong>How to: ${esc(tb.title)}</strong>${tok(tb.tip || '')}</div>` : ''}`;
+    }
+
+
+    function render() {
+      const f = st.servings / r.servings;
+      srv.value = st.servings;
+      multEl.innerHTML = mults.map(m => `<button class="chip ${Math.abs(f - m) < 1e-9 ? 'on' : ''}" data-m="${m}">${m === 0.5 ? '½' : m}×</button>`).join('');
+      document.querySelectorAll('#sys button').forEach(b => b.classList.toggle('on', b.dataset.s === st.sys));
+
+      document.getElementById('ing').innerHTML = r.ingredients.map(i =>
+        `<li data-i="${i.id}" class="${st.ing[i.id] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="amt">${esc(amount(i, f, st.sys))}</span>${esc(i.name)}</span></li>`).join('');
+
+      document.getElementById('steps').innerHTML = r.steps.map((s, n) => {
+        const fill = txt => esc(txt).replace(/\{([intwv]):([^}]+)\}/g, (m, k, v) => {
+          if (k === 'i') { const i = byId[v]; return i ? `<span class="q">${esc(amount(i, f, st.sys))}</span> ${esc(i.short || i.name)}` : m; }
+          if (k === 'n') return `<span class="q">${frac(parseFloat(v) * f, [2]).txt}</span>`;
+          if (k === 't') return `<span class="q">${tempTxt(parseFloat(v), st.sys)}</span>`;
+          if (k === 'w') return `<span class="q">${st.sys === 'metric' ? metric(parseFloat(v), 'g') : weightUS(parseFloat(v))}</span>`;
+          if (k === 'v') return `<span class="q">${st.sys === 'metric' ? metric(parseFloat(v), 'ml') : volUS(parseFloat(v))}</span>`;
+          return m;
+        });
+        const html = Array.isArray(s.text) ? '<ul class="subl">' + s.text.map(x => '<li>' + fill(x) + '</li>').join('') + '</ul>' : fill(s.text);
+        const t = s.timer ? `<span class="tw"><button class="timer" data-t="${s.timer}" data-n="${n}">⏱ ${fmtTime(s.timer)}</button><button class="treset" data-n="${n}" hidden>↺ Reset</button></span>` : '';
+        return `<li data-s="${n}" class="${st.step[n] ? 'done' : ''}"><span class="box"></span><span class="txt"><span class="stitle">${esc(s.title)}</span>${html}${t}</span></li>`;
+      }).join('');
+
+      const ic = r.ingredients.filter(i => st.ing[i.id]).length, sc = r.steps.filter((_, n) => st.step[n]).length;
+      document.getElementById('ingCount').textContent = ic + ' / ' + r.ingredients.length;
+      document.getElementById('stepCount').textContent = sc + ' / ' + r.steps.length;
+      renderMap();
+      restoreTimers();
+    }
+
+    const setServ = v => { v = Math.max(0.5, Math.round(v * 2) / 2); if (!isFinite(v)) return; st.servings = v; save(); render(); };
+    document.getElementById('minus').onclick = () => setServ(st.servings - 1);
+    document.getElementById('plus').onclick = () => setServ(st.servings + 1);
+    srv.onchange = () => setServ(parseFloat(srv.value));
+    multEl.onclick = e => { const b = e.target.closest('[data-m]'); if (b) setServ(r.servings * parseFloat(b.dataset.m)); };
+    document.getElementById('sys').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { st.sys = b.dataset.s; save(); render(); } };
+    document.getElementById('ing').onclick = e => { const li = e.target.closest('li'); if (!li) return; const id = li.dataset.i; st.ing[id] = !st.ing[id]; save(); render(); };
+    document.getElementById('steps').onclick = e => {
+      const rb = e.target.closest('.treset'); if (rb) { resetTimer(rb.dataset.n); return; }
+      const tb = e.target.closest('.timer'); if (tb) { toggleTimer(tb); return; }
+      const li = e.target.closest('li'); if (!li) return; const n = li.dataset.s; st.step[n] = !st.step[n]; save(); render();
+    };
+    document.getElementById('reset').onclick = () => { st.ing = {}; st.step = {}; st.map = {}; save(); render(); };
+    document.getElementById('mapView').onclick = e => {
+      const rb = e.target.closest('.treset'); if (rb) { resetTimer(rb.dataset.n); return; }
+      const tb = e.target.closest('.timer'); if (tb) { toggleTimer(tb); return; }
+      const ib = e.target.closest('[data-tip]'); if (ib) { tipId = tipId === ib.dataset.tip ? null : ib.dataset.tip; render(); return; }
+      const lab = e.target.closest('.mlab[data-i]'); if (lab) { const id = lab.dataset.i; st.ing[id] = !st.ing[id]; save(); render(); return; }
+      const bx = e.target.closest('.mbox[data-b]'); if (bx) { const id = bx.dataset.b; st.map[id] = !st.map[id]; save(); render(); }
+    };
+    setupWake(document.getElementById('wake'));
+    render();
+  }
+
+  // ---------- timers ----------
+  const timers = {}; // n -> {end, left, iv, ringing}
+  function fmtTime(s, live) { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    if (!live && !x) return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; }
+  function btn(n) { return document.querySelector(`.timer[data-n="${n}"]`); }
+  function resetTimer(n) { const t = timers[n]; if (t) { clearInterval(t.iv); delete timers[n]; } paint(n); }
+  function paint(n) {
+    document.querySelectorAll(`.timer[data-n="${n}"]`).forEach(b => paint1(n, b));
+    document.querySelectorAll(`.treset[data-n="${n}"]`).forEach(rb => { rb.hidden = !timers[n]; });
+  }
+  function paint1(n, b) {
+    const t = timers[n];
+    b.classList.remove('run', 'ring');
+    if (!t) { b.textContent = '⏱ ' + fmtTime(+b.dataset.t); return; }
+    if (t.ringing) { b.classList.add('ring'); b.textContent = '⏰ Done, tap to stop'; return; }
+    const left = t.end ? (t.end - Date.now()) / 1000 : t.left;
+    b.textContent = (t.end ? '⏸ ' : '▶ ') + fmtTime(left, true);
+    if (t.end) b.classList.add('run');
+  }
+  function toggleTimer(b) {
+    const n = b.dataset.n; let t = timers[n];
+    if (t && t.ringing) { clearInterval(t.iv); delete timers[n]; paint(n); return; }
+    if (!t) { t = timers[n] = { left: +b.dataset.t }; }
+    if (t.end) { t.left = (t.end - Date.now()) / 1000; t.end = 0; clearInterval(t.iv); }
+    else { t.end = Date.now() + t.left * 1000; t.iv = setInterval(() => tick(n), 500); unlockAudio(); }
+    paint(n);
+  }
+  function tick(n) {
+    const t = timers[n]; if (!t) return;
+    if (t.end && Date.now() >= t.end) { t.end = 0; t.ringing = true; clearInterval(t.iv); t.iv = setInterval(beep, 1200); beep(); try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {} }
+    paint(n);
+  }
+  function restoreTimers() { Object.keys(timers).forEach(paint); }
+  function stopTimers() { Object.keys(timers).forEach(n => { clearInterval(timers[n].iv); delete timers[n]; }); }
+  let actx;
+  function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
+  function beep() { try { if (!actx) return; const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(0.25, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.6); o.start(); o.stop(actx.currentTime + 0.6); } catch (e) {} }
+
+  // ---------- keep screen on ----------
+  let lock = null, wantLock = false;
+  function setupWake(b) {
+    if (!('wakeLock' in navigator)) { b.style.display = 'none'; return; }
+    const show = () => { b.textContent = 'Keep screen on: ' + (lock ? 'on' : 'off'); b.classList.toggle('on', !!lock); };
+    b.onclick = async () => {
+      if (lock) { wantLock = false; try { await lock.release(); } catch (e) {} lock = null; show(); return; }
+      try { wantLock = true; lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; show(); }); } catch (e) {}
+      show();
+    };
+    show();
+  }
+  document.addEventListener('visibilitychange', async () => {
+    if (wantLock && !lock && document.visibilityState === 'visible') { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} const b = document.getElementById('wake'); if (b && lock) b.textContent = 'Keep screen on: on'; }
+  });
+})();
+</script>
+</body>
+</html>
